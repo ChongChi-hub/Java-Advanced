@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/Java-Advanced.iml" filepath="$PROJECT_DIR$/.idea/Java-Advanced.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Session01/Session01.iml" filepath="$PROJECT_DIR$/Session01/Session01.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Elearning/Session01_Bai01/Session01_Bai01.iml" filepath="$PROJECT_DIR$/Elearning/Session01_Bai01/Session01_Bai01.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Elearning/Session01_Bai02/Session01_Bai02.iml" filepath="$PROJECT_DIR$/Elearning/Session01_Bai02/Session01_Bai02.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Test_Session05/Test_Session05.iml" filepath="$PROJECT_DIR$/Test_Session05/Test_Session05.iml" />
+    </modules>
+  </component>
+</project>

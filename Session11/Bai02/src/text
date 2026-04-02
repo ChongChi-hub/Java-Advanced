@@ -1,0 +1,12 @@
+1. Tại sao lệnh if không đủ để xử lý yêu cầu?
+Lệnh if là cấu trúc rẽ nhánh, nó chỉ kiểm tra điều kiện và thực thi
+khối lệnh bên trong duy nhất một lần. Do đó, if (rs.next()) chỉ lấy
+được dòng dữ liệu đầu tiên của bảng rồi kết thúc, hoàn toàn không thể
+lặp lại để quét các dòng tiếp theo nhằm tạo ra một "danh sách".
+
+2. Sự thay đổi của con trỏ ResultSet sau mỗi lần gọi next():
+Ban đầu, con trỏ (cursor) nằm ở vị trí trước dòng dữ liệu đầu tiên.
+Mỗi lần gọi hàm rs.next(), con trỏ sẽ dịch chuyển xuống đúng một dòng.
+rả về true. Nếu con trỏ đã đi qua dòng cuối cùng (hết dữ liệu),
+hàm trả về false. Do đó, cần một vòng lặp (như while) để gọi next()
+liên tục cho đến khi nhận về false.

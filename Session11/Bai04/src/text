@@ -1,0 +1,15 @@
+1. Ý nghĩa của executeUpdate():
+Trong JDBC, phương thức executeUpdate() được sử dụng để thực thi các câu lệnh SQL
+làm thay đổi dữ liệu như INSERT, UPDATE, hoặc DELETE. Phương thức này
+không trả về một tập kết quả (ResultSet) mà trả về một số nguyên (int).
+Số nguyên này đại diện cho số lượng dòng dữ liệu (rows) bị tác động trong cơ sở dữ liệu sau khi câu lệnh được chạy.
+
+2. Tại sao hệ thống không báo lỗi khi nhập mã không tồn tại?
+Khi bạn chạy lệnh UPDATE ... WHERE bed_id = 'Bed_999', hệ quản trị CSDL vẫn thực thi câu lệnh này thành công về mặt cú pháp.
+Tuy nhiên, vì không tìm thấy dòng nào thỏa mãn điều kiện bed_id = 'Bed_999', nên số dòng được cập nhật là 0.
+CSDL không coi đây là một "lỗi" (Exception), nó chỉ đơn giản là báo cáo lại rằng: "Tôi đã quét và cập nhật 0 dòng". Do code cũ không kiểm tra kết quả trả về này mà in thẳng chữ "Thành công", nên mới gây ra hiểu lầm.
+
+3. Cách xử lý:
+Để phản hồi chính xác, ta cần gán giá trị trả về của executeUpdate() vào một biến số nguyên (ví dụ: rowsAffected).
+Nếu rowsAffected > 0: Cập nhật thành công (có ít nhất 1 giường bị thay đổi trạng thái).
+Nếu rowsAffected == 0: Thông báo lỗi "Mã giường không tồn tại" cho y tá, vì không có dòng dữ liệu nào được cập nhật.

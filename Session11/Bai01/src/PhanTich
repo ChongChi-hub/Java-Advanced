@@ -1,0 +1,21 @@
+Đoạn code trong hình mắc phải một lỗi nghiêm trọng được gọi là Rò rỉ kết nối (Connection Leak).
+Việc khởi tạo kết nối liên tục qua DriverManager.getConnection() mà không đóng lại sẽ gây ra các
+hậu quả cực kỳ nguy hiểm, đặc biệt đối với một hệ thống y tế 24/7:
+1.  Cạn kiệt tài nguyên Server (Resource Exhaustion): Mỗi kết nối (Connection) đến cơ sở
+    dữ liệu đều tiêu tốn một lượng bộ nhớ (RAM) và tài nguyên xử lý (CPU) nhất định trên cả
+    máy chủ ứng dụng (Application Server) và máy chủ CSDL (Database Server).
+2.  Đạt giới hạn kết nối tối đa (Max Connections Reached): Các hệ quản trị CSDL như
+    MySQL luôn có cấu hình giới hạn số lượng kết nối đồng thời (ví dụ: mặc định của MySQL
+    thường là 151). Nếu phần mềm liên tục tạo kết nối mới mà không trả lại (đóng), hồ chứa kết
+    nối này sẽ nhanh chóng bị đầy.
+3.  Gây treo hệ thống ("Communications link failure"): Khi số lượng kết nối đạt giới hạn,
+    bất kỳ thao tác truy xuất dữ liệu nào mới (ví dụ: bác sĩ cần xem bệnh án gấp) sẽ bị từ chối
+    hoặc bị treo (block) để chờ một kết nối rảnh. Nếu quá thời gian chờ (timeout), hệ thống sẽ
+    ném ra lỗi như bạn đã thấy, dẫn đến toàn bộ phần mềm tê liệt.
+4.  Rủi ro bảo mật (Hardcode): Việc khai báo cứng (hardcode) thông tin nhạy cảm như
+    URL, username ("admin") và password ("med123") trực tiếp trong mã nguồn là một lỗ
+    hổng bảo mật nghiêm trọng, dễ dàng bị lộ nếu mã nguồn bị dịch ngược hoặc rò rỉ.
+
+Đối với môi trường y tế đòi hỏi tính sẵn sàng cao (High Availability), việc hệ thống bị treo vài
+tiếng một lần có thể làm gián đoạn việc cấp cứu và điều trị, gây ảnh hưởng trực tiếp đến tính
+mạng bệnh nhân.
